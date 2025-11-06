@@ -1,0 +1,206 @@
+package swing;
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.border.MatteBorder;
+import javax.swing.border.EmptyBorder;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+
+public class StudentLoginPage extends JFrame {
+
+    private JFrame frame;
+
+    public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+                StudentLoginPage frame = new StudentLoginPage();
+                frame.setVisible(true);
+			}
+		});
+	}
+    private JPasswordField getpasswordField;
+    private JButton getLoginButton;
+    private JTextField getuserTextField;
+    public JTextField getUserTextField() {
+        return getuserTextField;
+    }
+
+    // Getter method for passwordField
+    public JPasswordField getPasswordField() {
+        return getpasswordField;
+    }
+
+    // Getter method for loginButton
+    public JButton getLoginButton() {
+        return getLoginButton;
+    }
+
+    public StudentLoginPage() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(0, 0, 1360, 800);
+   
+        JPanel contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+   
+        JPanel panel = new JPanel();
+        panel.setBackground(new Color(176, 224, 230));
+        panel.setBorder(new MatteBorder(14, 14, 14, 14, (Color) new Color(95, 158, 160)));
+        panel.setBounds(10, 10, 1338, 750);
+        contentPane.add(panel);
+        panel.setLayout(null);
+   
+        JPanel panel_1 = new JPanel();
+        panel_1.setLayout(null);
+        panel_1.setBorder(new MatteBorder(14, 14, 14, 14, (Color) new Color(95, 158, 160)));
+        panel_1.setBackground(new Color(176, 224, 230));
+        panel_1.setBounds(26, 26, 1280, 95);
+        panel.add(panel_1);
+   
+        JLabel headingLabel = new JLabel("STUDENT LOGIN");
+        headingLabel.setBounds(575, 0, 300, 100);
+        headingLabel.setFont(new Font("Tahoma", Font.BOLD, 20));
+        panel_1.add(headingLabel);
+        JLabel Link1 = new JLabel("<html><a href='https://cbseresults.nic.in/class10/Class10th21.htm'>Secondary School Certificate<br>Examination ( Class X ) 2021 <br>Published </a>");
+        Link1.setFont(new Font("Tahoma", Font.BOLD, 18));
+        Link1.setBounds(950, 270, 1000, 100);
+        panel.add(Link1);
+        JLabel Link2 = new JLabel("<html><a href='https://cbseresults.nic.in/class12/Class12th21.htm'>Senior School Certificate Examination <br>(Class XII) Results 2021 Published </a>");
+        Link2.setFont(new Font("Tahoma", Font.BOLD, 18));
+        Link2.setBounds(950, 370, 1000, 100);
+        panel.add(Link2);
+        JLabel logo = new JLabel("<html><img src='https://i.imgur.com/Dk3kiJV.png' alt='logo'width='300' height='350'></html>");
+        logo.setFont(new Font("Tahoma", Font.BOLD, 32));
+        logo.setBounds(150, 100, 1000, 500);
+        panel.add(logo);
+        
+        JLabel userLabel = new JLabel("USERNAME");
+        userLabel.setFont(new Font("Tahoma", Font.BOLD, 12));
+        userLabel.setBounds(550, 250, 100, 30);
+        panel.add(userLabel);
+   
+        JLabel passwordLabel = new JLabel("PASSWORD");
+        passwordLabel.setFont(new Font("Tahoma", Font.BOLD, 12));
+        passwordLabel.setBounds(550, 320, 100, 30);
+        panel.add(passwordLabel);
+   
+        //JTextField getuserTextField;
+        getuserTextField = new JTextField();
+        getuserTextField.setBounds(650, 250, 150, 30);
+        panel.add(getuserTextField);
+   
+        getpasswordField = new JPasswordField();
+        getpasswordField.setBounds(650, 320, 150, 30);
+        panel.add(getpasswordField);
+   
+        getLoginButton = new JButton("LOGIN");
+        getLoginButton.setFont(new Font("Tahoma", Font.BOLD, 12));
+        getLoginButton.setBounds(550, 400, 100, 30);
+        panel.add(getLoginButton);
+   
+        JButton resetButton = new JButton("RESET");
+        resetButton.setFont(new Font("Tahoma", Font.BOLD, 12));
+        resetButton.setBounds(700, 400, 100, 30);
+        panel.add(resetButton);
+   
+        // JCheckBox showPassword = new JCheckBox("Show Password");
+        // showPassword.setFont(new Font("Tahoma", Font.BOLD, 12));
+        // showPassword.setBounds(150, 250, 150, 30);
+        // showPassword.setBackground(getForeground());
+        // panel.add(showPassword);
+
+        
+        JButton backButton = new JButton("Back");
+        backButton.setBounds(579, 506, 200, 30);
+        panel.add(backButton);
+        
+        resetButton.addActionListener(new ActionListener() {
+               public void actionPerformed(ActionEvent e) {
+   
+                   getuserTextField.setText("");
+                   getpasswordField.setText("");
+               }
+           });
+        
+        setVisible(true);
+   
+        getLoginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                String StudentPass=String.valueOf(getpasswordField.getPassword()); 
+                try {
+      	    	  Class.forName("com.mysql.cj.jdbc.Driver");
+      	      	} catch(ClassNotFoundException err) {
+      	         System.out.println("Class not found "+ err);
+      	      	}
+      	      	try {
+      	      		Connection connection = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/board_exam_management_system", "root", "#Vicky2005");
+
+      	         
+      	      		Statement stmt = connection.createStatement();
+      	      		ResultSet rs = stmt.executeQuery("SELECT username,password FROM student");
+      	      		//System.out.println("id  name    job");
+      	      		ArrayList<String> userNames=new ArrayList<String>();
+	      			ArrayList<String> passWords=new ArrayList<String>();
+      	      		while (rs.next()) {
+      	      			String username = rs.getString("username");
+      	      			String password = rs.getString("password");
+      	      			userNames.add(username);
+      	      			passWords.add(password);
+      	      		}
+      	      		int flag = 0;
+      	      			//System.out.println(username+"   "+password);
+      	      		for (int i = 0; i < userNames.size(); i++) {
+      	      			if (getuserTextField.getText().equals(userNames.get(i)) && StudentPass.equals(passWords.get(i)) ) {
+      	      				flag = 1;
+      	      				break;
+      	      			}
+      	      		}
+      	      			if (flag==1) {
+      	      				dispose();
+      	      				StudentMarkSheet marksDisplayPage = new StudentMarkSheet();
+      	      				marksDisplayPage.setVisible(true);
+      	      			}
+      	      		
+      	      			else {
+      	      				JOptionPane.showMessageDialog(frame, "Username or Password is incorrect!!",
+      	      				      "Invalid credentials", JOptionPane.ERROR_MESSAGE);
+      	      				StudentLoginPage StudentLoginPage = new StudentLoginPage();
+      	      				StudentLoginPage.setVisible(true);
+      	      				}
+      	            
+      	      		
+      	      } catch(SQLException err) {
+      	         System.out.println("SQL exception occured" + err);
+      	      }
+                //if (userTextField.getText().equals("CBSE1234") && StudentPass.equals("password") ) {
+                //StudentMarkSheet marksDisplayPage = new StudentMarkSheet();
+                //marksDisplayPage.setVisible(true);
+                //}
+                //else {
+                     //JOptionPane.showMessageDialog(frame, "Username or Password is incorrect!!",
+                       //      "Invalid credentials", JOptionPane.ERROR_MESSAGE);
+                     //StudentLoginPage StudentLoginPage = new StudentLoginPage();
+                     //StudentLoginPage.setVisible(true);
+                 //}
+            }
+        });
+   
+        backButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                HomePage homePage = new HomePage();
+                homePage.setVisible(true);
+            }
+        });
+    }
+   }
